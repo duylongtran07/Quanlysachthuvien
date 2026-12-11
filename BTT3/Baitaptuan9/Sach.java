@@ -18,7 +18,6 @@ public abstract class Sach implements IThanhTien{
     }
     public Sach()
     {
-
     }
     public String getMaSach()
     {

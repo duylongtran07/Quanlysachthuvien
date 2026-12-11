@@ -70,6 +70,8 @@ public class BT9 {
 //        sgk.Nhap();
 //        System.out.println(sgk.toString());
 
+
+        //Bài tập Tuần 10 và 11
         ArrayList<Sach> danhsachsach = new ArrayList<>();
         Sach sgk = new Sachgiaokhoa();
         sgk.Nhap();
