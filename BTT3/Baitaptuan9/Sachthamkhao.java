@@ -14,7 +14,7 @@ public class Sachthamkhao extends Sach{
         super();
     }
 
-    public double Thanhtien()
+    public double tinhThanhTien()
     {
         return soLuong*donGia+thue;
     }
@@ -22,7 +22,7 @@ public class Sachthamkhao extends Sach{
     {
         super.In();
         System.out.println("Thuế: " +thue);
-        System.out.println("Thành tiền: " +Thanhtien());
+        System.out.println("Thành tiền: " +tinhThanhTien());
     }
     public void Nhap()
     {
@@ -31,5 +31,10 @@ public class Sachthamkhao extends Sach{
         Scanner sc=new Scanner(System.in);
         System.out.println("Nhập thuế : ");
         thue=sc.nextDouble();
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() +"Thuế: " +thue +"Thành tiền: " +tinhThanhTien();
     }
 }

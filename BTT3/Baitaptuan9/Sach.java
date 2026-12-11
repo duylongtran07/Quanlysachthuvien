@@ -2,7 +2,7 @@ package Baitaptuan9;
 
 import java.util.Scanner;
 
-public class Sach {
+public abstract class Sach implements IThanhTien{
     private String maSach;
     protected String ngay;
     protected double donGia;
@@ -29,10 +29,7 @@ public class Sach {
         this.maSach=ms;
     }
     // thành tiền
-    public double Thanhtien()
-    {
-        return 0;
-    }
+    public abstract double tinhThanhTien();
     public void Nhap()
     {
         Scanner sc=new Scanner (System.in);
@@ -56,6 +53,10 @@ public class Sach {
         System.out.println("Đơn giá: " +donGia);
         System.out.println("Số lượng: " + soLuong);
         System.out.println("Nhà xuất bản: " +nhaXuatBan);
+    }
+    public String toString()
+    {
+        return "Mã sách : " +maSach+"\nNgày nhập: " +ngay +"\nĐơn giá: " +donGia +"\nSố lượng: " + soLuong +"\nNhà xuất bản: " +nhaXuatBan;
     }
 
 

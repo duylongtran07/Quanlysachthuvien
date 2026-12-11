@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Sachgiaokhoa extends Sach {
     public String tinhTrang;
-    public double Thanhtien()
+    public double tinhThanhTien()
     {
         if(tinhTrang.equalsIgnoreCase("Mới"))
             return soLuong*donGia;
@@ -19,7 +19,7 @@ public class Sachgiaokhoa extends Sach {
     {
         super.In();
         System.out.println("Tình trạng : " +tinhTrang);
-        System.out.println("Thành tiền : " +Thanhtien());
+        System.out.println("Thành tiền : " +tinhThanhTien());
     }
     public Sachgiaokhoa (String tinhTrang, String masach, String ngay , double dg, int sl, String nxb )
     {
@@ -32,5 +32,10 @@ public class Sachgiaokhoa extends Sach {
         super.Nhap();
         System.out.println("Nhập tình trạng sách: " );
         tinhTrang=sc.nextLine();
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + "\nTình trạng : " +tinhTrang +"\nThành tiền : " +tinhThanhTien();
     }
 }
