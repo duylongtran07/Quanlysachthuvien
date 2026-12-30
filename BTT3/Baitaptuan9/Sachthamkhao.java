@@ -1,10 +1,11 @@
 package Baitaptuan9;
 
+import java.util.Date;
 import java.util.Scanner;
 
 public class Sachthamkhao extends Sach{
     public double thue;
-    public Sachthamkhao(double thue,String masach, String ngay , double dg, int sl, String nxb)
+    public Sachthamkhao(double thue, String masach, Date ngay , double dg, int sl, String nxb)
     {
         super(masach,ngay ,dg, sl,nxb);
         this.thue=thue;
@@ -30,8 +31,16 @@ public class Sachthamkhao extends Sach{
 
         super.Nhap();
         Scanner sc=new Scanner(System.in);
-        System.out.println("Nhập thuế : ");
-        thue=sc.nextDouble();
+        while (true) {
+            System.out.print("Thuế: ");
+            try {
+                thue = Double.parseDouble(sc.nextLine().trim());
+                if (thue >= 0) break;
+                System.out.println("Phải >= 0!");
+            } catch (NumberFormatException e) {
+                System.out.println("Nhập số!");
+            }
+        }
     }
 
     @Override

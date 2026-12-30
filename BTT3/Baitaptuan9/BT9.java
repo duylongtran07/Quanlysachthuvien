@@ -5,91 +5,143 @@ import java.util.Scanner;
 
 public class BT9 {
     public static void main(String[] args) {
-//        ArrayList <Sachgiaokhoa> danhsachsgk= new ArrayList<>();
-//        ArrayList <Sachthamkhao> danhsachstk= new ArrayList<>();
-//        Scanner sc=new Scanner(System.in);
-//        //	Nhập xuất danh sách các loại sách
-//        // nhập sách giáo khoa
-//        System.out.printf("Nhập số lượng sách giáo khoa :");
-//        int n =sc.nextInt();
-//        for(int i=0; i<n;i++)
-//        {
-//            System.out.println("Nhập sách thứ " +(i+1) + ":");
-//            Sachgiaokhoa sgk = new Sachgiaokhoa();
-//            sgk.Nhap();
-//            danhsachsgk.add(sgk);
-//        }
-//        // In sách giáo khoa
-//        System.out.println("\n===== DANH SÁCH SÁCH GIÁO KHOA =====");
-//        double Tongtiensgk = 0 ;
-//        for(int i=0;i<n;i++)
-//        {
-//            danhsachsgk.get(i).In();
-//            //tổng tiền sách giáo khoa
-//            Tongtiensgk += danhsachsgk.get(i).Thanhtien();
-//        }
-//        System.out.println("Tổng tiền sách giáo khoa là : " +Tongtiensgk);
-//
-//        // Nhập sách tham khảo
-//        System.out.println("Nhập số lượng sách tham khảo: ");
-//        int m =sc.nextInt();
-//        for(int j=0; j<m;j++)
-//        {
-//            System.out.println("Nhập sách tham khảo thứ " +(j+1)+ ":" );
-//            Sachthamkhao stk = new Sachthamkhao();
-//            stk.Nhap();
-//            danhsachstk.add(stk);
-//        }
-//        //Xuất sách tham khảo
-//        System.out.println("\n===== DANH SÁCH SÁCH THAM KHẢO =====");
-//        double Tongtienstk =0;
-//        for(int j=0; j<m;j++)
-//        {
-//            danhsachstk.get(j).In();
-//            //Tổng tiền sách tham khảo
-//            Tongtienstk += danhsachstk.get(j).Thanhtien();
-//        }
-//        System.out.println("Tổng tiền sách tham khảo là : " +Tongtienstk);
-//        //	Tính trung bình cộng đơn giá của các sách tham khảo.
-//        double Tongtiendongia= 0;
-//        for(int j=0;j<m;j++)
-//        {
-//            Tongtiendongia += danhsachstk.get(j).donGia;
-//        }
-//        double tbc=Tongtiendongia/m;
-//        System.out.println("Trung bình cộng đơn giá của các sách tham khảo: " +tbc);
-//        //	Xuất ra các sách giáo khoa của nhà xuất bản X.
-//
-//        System.out.println("\n===== SÁCH GIÁO KHOA CỦA NHÀ XUẤT BẢN X =====");
-//        for(int i=0;i<n;i++)
-//        {
-//            if(danhsachsgk.get(i).nhaXuatBan.equalsIgnoreCase("X"))
-//                danhsachsgk.get(i).In();
-//        }
-//        Sachgiaokhoa sgk=new Sachgiaokhoa();
-//        sgk.Nhap();
-//        System.out.println(sgk.toString());
+        Scanner sc= new Scanner(System.in);
+        QuanLyDanhSach ql = new QuanLyDanhSach();
 
+        int chon;
 
-        //Bài tập Tuần 10 và 11
-        ArrayList<Sach> danhsachsach = new ArrayList<>();
-        Sach sgk = new Sachgiaokhoa();
-        sgk.Nhap();
-        Sach stk = new Sachthamkhao();
-        stk.Nhap();
-        danhsachsach.add(sgk);
-        danhsachsach.add(stk);
-        //Hãy tính tổng tiền của tất cả các cuốn sách có trong thư viện.
-        double tongtien=0;
-        for(Sach s : danhsachsach)
-        {
-            double Thanhtien= s.tinhThanhTien();
-            tongtien +=Thanhtien;
+        do {
+            System.out.println("\n========== QUẢN LÝ SÁCH ==========");
+            System.out.println("1. Thêm sách");
+            System.out.println("2. Sửa sách");
+            System.out.println("3. Xóa sách");
+            System.out.println("4. Tìm kiếm sách");
+            System.out.println("5. Hiển thị danh sách");
+            System.out.println("6. Thống kê");
+            System.out.println("7. Ghi file");
+            System.out.println("8. Đọc file");
+            System.out.println("0. Thoát");
+            System.out.print("Nhập lựa chọn: ");
 
-        }
-        System.out.println("Tổng tiền tất cả các sách trong thư viện : "  +tongtien);
+            try {
+                chon = Integer.parseInt(sc.nextLine());
+            } catch (NumberFormatException e) {
+                chon = -1;
+            }
 
+            switch (chon) {
+                case 1: {
+                    System.out.println("1. Sách giáo khoa");
+                    System.out.println("2. Sách tham khảo");
+                    System.out.print("Chọn loại sách: ");
+
+                    int loai;
+
+                    try {
+                        loai = Integer.parseInt(sc.nextLine());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Lựa chọn không hợp lệ");
+                        break;
+                    }
+
+                    Sach s;
+
+                    if (loai == 1) {
+                        s = new Sachgiaokhoa();
+                    } else if (loai == 2) {
+                        s = new Sachthamkhao();
+                    } else {
+                        System.out.println("Loại sách không hợp lệ");
+                        break;
+                    }
+
+                    s.Nhap();
+                    ql.ThemSach(s);
+                    break;
+                }
+
+                case 2: {
+                    System.out.print("Nhập mã sách cần sửa: ");
+                    String ma = sc.nextLine();
+
+                    Sach s = ql.TimSach(ma);
+
+                    if (s == null) {
+                        System.out.println("Không tìm thấy sách");
+                        break;
+                    }
+
+                    Sach sachMoi;
+
+                    if (s instanceof Sachgiaokhoa) {
+                        sachMoi = new Sachgiaokhoa();
+                    } else {
+                        sachMoi = new Sachthamkhao();
+                    }
+
+                    sachMoi.Nhap();
+
+                    boolean kq = ql.SuaSach(ma, sachMoi);
+
+                    if (kq) {
+                        System.out.println("Sửa sách thành công");
+                    } else {
+                        System.out.println("Sửa sách thất bại");
+                    }
+                    break;
+                }
+
+                case 3: {
+                    System.out.print("Nhập mã sách cần xóa: ");
+                    String ma = sc.nextLine();
+
+                    boolean kq = ql.XoaSach(ma);
+
+                    if (kq) {
+                        System.out.println("Xóa sách thành công");
+                    } else {
+                        System.out.println("Xóa sách thất bại");
+                    }
+                    break;
+                }
+
+                case 4: {
+                    System.out.print("Nhập mã sách cần tìm: ");
+                    String ma = sc.nextLine();
+                    Sach s = ql.TimSach(ma);
+                    if (s != null) {
+                        s.In();
+                    } else {
+                        System.out.println("Không tìm thấy sách");
+                    }
+                    break;
+                }
+
+                case 5:
+                    ql.HienThiDanhSach();
+                    break;
+
+                case 6:
+                    ql.ThongKe();
+                    break;
+
+                case 7:
+                    ql.GhiFile("SACH.TXT");
+                    break;
+
+                case 8:
+                    ql.DocFile("SACH.TXT");
+                    break;
+
+                case 0:
+                    System.out.println("Kết thúc chương trình");
+                    break;
+
+                default:
+                    System.out.println("Lựa chọn không hợp lệ");
+            }
+
+        } while (chon != 0);
     }
-
 }
 

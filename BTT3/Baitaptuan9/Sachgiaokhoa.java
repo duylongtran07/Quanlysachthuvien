@@ -1,12 +1,13 @@
 package Baitaptuan9;
 
+import java.util.Date;
 import java.util.Scanner;
 
 public class Sachgiaokhoa extends Sach {
     public String tinhTrang;
     public double tinhThanhTien()
     {
-        if(tinhTrang.equalsIgnoreCase("Mới"))
+        if(  tinhTrang!=null && tinhTrang.equalsIgnoreCase("Mới"))
             return soLuong*donGia;
         else
             return soLuong*donGia*0.5;
@@ -22,7 +23,7 @@ public class Sachgiaokhoa extends Sach {
         System.out.println("Tình trạng : " +tinhTrang);
         System.out.println("Thành tiền : " +tinhThanhTien());
     }
-    public Sachgiaokhoa (String tinhTrang, String masach, String ngay , double dg, int sl, String nxb )
+    public Sachgiaokhoa (String tinhTrang, String masach, Date ngay , double dg, int sl, String nxb )
     {
         super(masach,ngay,dg,sl,nxb);
         this.tinhTrang=tinhTrang;
@@ -31,8 +32,17 @@ public class Sachgiaokhoa extends Sach {
     {
         Scanner sc=new Scanner(System.in);
         super.Nhap();
-        System.out.println("Nhập tình trạng sách: " );
-        tinhTrang=sc.nextLine();
+        while (true) {
+            System.out.print("Nhập tình trạng sách (Mới/Cũ): ");
+            tinhTrang = sc.nextLine().trim();
+
+            if (tinhTrang.equalsIgnoreCase("Mới")
+                    || tinhTrang.equalsIgnoreCase("Cũ")) {
+                break;
+            }
+
+            System.out.println("Tình trạng chỉ được nhập Mới hoặc Cũ!");
+        }
     }
 
     @Override
