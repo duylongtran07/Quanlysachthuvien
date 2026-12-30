@@ -44,7 +44,6 @@ public class Sachgiaokhoa extends Sach {
             System.out.println("Tình trạng chỉ được nhập Mới hoặc Cũ!");
         }
     }
-
     @Override
     public String toString() {
         return super.toString() + "\nTình trạng : " +tinhTrang +"\nThành tiền : " +tinhThanhTien();

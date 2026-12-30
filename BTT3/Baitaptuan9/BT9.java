@@ -9,7 +9,6 @@ public class BT9 {
         QuanLyDanhSach ql = new QuanLyDanhSach();
 
         int chon;
-
         do {
             System.out.println("\n========== QUẢN LÝ SÁCH ==========");
             System.out.println("1. Thêm sách");

@@ -85,6 +85,7 @@ public abstract class Sach implements IThanhTien{
         System.out.println("Số lượng: " + soLuong);
         System.out.println("Nhà xuất bản: " +nhaXuatBan);
     }
+
     public String toString()
     {
         return "Mã sách : " +maSach+"\nNgày nhập: " +sdf.format(ngay) +"\nĐơn giá: " +donGia +"\nSố lượng: " + soLuong +"\nNhà xuất bản: " +nhaXuatBan;
